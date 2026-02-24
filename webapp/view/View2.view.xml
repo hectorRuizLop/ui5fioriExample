@@ -1,0 +1,48 @@
+<mvc:View controllerName="com.nubexx.hr.exercisesproject.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    
+    <Page title="Tabla">
+        <content>
+            <Table items="{pokemonModel>/pokemons}" class="sapUiSmallMargin" sticky="HeaderToolbar">
+                <columns>
+                    <Column width="12em">
+                        <Text text="Nº" />
+                    </Column>
+                    <Column>
+                        <Text text="Nombre" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Tipo 1" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Tipo 2" />
+                    </Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End">
+                        <Text text="Peso" />
+                    </Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End">
+                        <Text text="Altura" />
+                    </Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true">
+                        <Text text="Descripción" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{pokemonModel>numPokedex}" />
+                            <ObjectIdentifier title="{pokemonModel>nombre}" />
+                            <Text text="{pokemonModel>tipo1}" />
+                            <Text text="{pokemonModel>tipo2}" />
+                            <Text text="{pokemonModel>peso}" />
+                            <Text text="{pokemonModel>altura}" />
+                            <Text text="{pokemonModel>descripción}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

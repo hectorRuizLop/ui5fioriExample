@@ -17,7 +17,7 @@
     },
     "dataSources": {
       "pokemonSource": {
-        "uri": "model/pokemon.json",
+        "uri": "model/pokemons.json",
         "type": "JSON"
       }
     }
@@ -88,6 +88,11 @@
           "target": [
             "TargetView1"
           ]
+        },
+        {
+          "name":"RouteView2",
+          "pattern": "tablaPokemon",
+          "target": ["TargetView2"]
         }
       ],
       "targets": {
@@ -97,6 +102,12 @@
           "clearControlAggregation": false,
           "viewId": "View1",
           "viewName": "View1"
+        },
+        "TargetView2": {
+          "viewType": "XML",
+          "transition": "slide",
+          "viewId": "View2",
+          "viewName": "View2"
         }
       }
     },
