@@ -1,32 +1,36 @@
 <mvc:View controllerName="com.nubexx.hr.exercisesproject.controller.View2"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    
-    <Page title="Tabla">
+    xmlns="sap.m"
+    xmlns:fb="sap.ui.comp.filterbar"> <Page title="Tabla con FilterBar">
         <content>
-            <Table items="{pokemonModel>/pokemons}" class="sapUiSmallMargin" sticky="HeaderToolbar">
+            
+            <fb:FilterBar id="filterBar" search=".onSearch">
+                <fb:filterGroupItems>
+                    
+                    <fb:FilterGroupItem groupName="G1" name="A" label="Nombre" visibleInFilterBar="true">
+                        <fb:control>
+                            <Input id="inputNombre"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+                    
+                    <fb:FilterGroupItem groupName="G1" name="B" label="Tipo Principal" visibleInFilterBar="true">
+                        <fb:control>
+                            <Input id="inputTipo"/>
+                        </fb:control>
+                    </fb:FilterGroupItem>
+
+                </fb:filterGroupItems>
+            </fb:FilterBar>
+
+            <Table id="pokemonTable" items="{pokemonModel>/pokemons}" class="sapUiSmallMargin" sticky="HeaderToolbar">
                 <columns>
-                    <Column width="12em">
-                        <Text text="Nº" />
-                    </Column>
-                    <Column>
-                        <Text text="Nombre" />
-                    </Column>
-                    <Column minScreenWidth="Tablet" demandPopin="true">
-                        <Text text="Tipo 1" />
-                    </Column>
-                    <Column minScreenWidth="Tablet" demandPopin="true">
-                        <Text text="Tipo 2" />
-                    </Column>
-                    <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End">
-                        <Text text="Peso" />
-                    </Column>
-                    <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End">
-                        <Text text="Altura" />
-                    </Column>
-                    <Column minScreenWidth="Tablet" demandPopin="true">
-                        <Text text="Descripción" />
-                    </Column>
+                    <Column width="3em"><Text text="N" /></Column>
+                    <Column><Text text="Nombre" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Tipo 1" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Tipo 2" /></Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End"><Text text="Peso" /></Column>
+                    <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End"><Text text="Altura" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Descripción" /></Column>
                 </columns>
 
                 <items>
@@ -43,6 +47,7 @@
                     </ColumnListItem>
                 </items>
             </Table>
+
         </content>
     </Page>
 </mvc:View>
