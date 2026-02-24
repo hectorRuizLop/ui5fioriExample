@@ -1,0 +1,24 @@
+<mvc:View controllerName="com.nubexx.hr.exercisesproject.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Label text="{i18n>labelNum1}"/> 
+                <Input value="{calc>/numero1}" type="Number"/> 
+                
+                <Label text="{i18n>labelNum2}" class="sapUiTopMarginMedium" /> 
+                <Input value="{calc>/numero2}" type="Number" />
+            </VBox>
+        </content>
+        
+        <footer> 
+            <Toolbar>
+                <ToolbarSpacer/> 
+                <Button text="{i18n>btnSumar}" press=".onSumar" /> 
+                <Button text="{i18n>btnRestar}" press=".onRestar" /> 
+                <Button text="{i18n>btnMultiplicar}" press=".onMultiplicar" />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>
